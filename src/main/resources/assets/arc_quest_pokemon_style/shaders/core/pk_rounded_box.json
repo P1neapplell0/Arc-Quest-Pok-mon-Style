@@ -1,0 +1,35 @@
+{
+  "blend": {
+    "func": "add",
+    "srcrgb": "srcalpha",
+    "dstrgb": "1-srcalpha",
+    "srcalpha": "one",
+    "dstalpha": "1-srcalpha"
+  },
+  "vertex": "arc_quest_pokemon_style:pk_ui",
+  "fragment": "arc_quest_pokemon_style:pk_rounded_box",
+  "attributes": ["Position", "UV0"],
+  "samplers": [],
+  "uniforms": [
+    {"name": "ModelViewMat", "type": "matrix4x4", "count": 16, "values": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]},
+    {"name": "ProjMat", "type": "matrix4x4", "count": 16, "values": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]},
+    {"name": "ColorModulator", "type": "float", "count": 4, "values": [1, 1, 1, 1]},
+    {"name": "Size", "type": "float", "count": 2, "values": [100, 100]},
+    {"name": "Pad", "type": "float", "count": 2, "values": [4, 4]},
+    {"name": "Radius", "type": "float", "count": 1, "values": [8]},
+    {"name": "BorderWidth", "type": "float", "count": 1, "values": [1.5]},
+    {"name": "SkewX", "type": "float", "count": 1, "values": [0]},
+    {"name": "AccentWidth", "type": "float", "count": 1, "values": [0]},
+    {"name": "WatermarkMode", "type": "float", "count": 1, "values": [0]},
+    {"name": "Opacity", "type": "float", "count": 1, "values": [1]},
+    {"name": "FillTop", "type": "float", "count": 4, "values": [1, 1, 1, 1]},
+    {"name": "FillBottom", "type": "float", "count": 4, "values": [0.95, 0.97, 0.99, 1]},
+    {"name": "BorderColor", "type": "float", "count": 4, "values": [0.11, 0.13, 0.19, 1]},
+    {"name": "InnerHighlight", "type": "float", "count": 4, "values": [1, 1, 1, 0.4]},
+    {"name": "GlowColor", "type": "float", "count": 4, "values": [0.16, 0.46, 0.73, 0.085]},
+    {"name": "AccentColor", "type": "float", "count": 4, "values": [0.89, 0.21, 0.05, 1]},
+    {"name": "ShadowColor", "type": "float", "count": 4, "values": [0.08, 0.11, 0.18, 0.26]},
+    {"name": "ShadowOffset", "type": "float", "count": 2, "values": [0, 2.5]},
+    {"name": "WatermarkColor", "type": "float", "count": 4, "values": [0.11, 0.13, 0.19, 0.07]}
+  ]
+}

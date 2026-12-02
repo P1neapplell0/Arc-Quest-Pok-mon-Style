@@ -1,0 +1,25 @@
+{
+  "blend": {
+    "func": "add",
+    "srcrgb": "srcalpha",
+    "dstrgb": "1-srcalpha",
+    "srcalpha": "one",
+    "dstalpha": "1-srcalpha"
+  },
+  "vertex": "arc_quest_pokemon_style:pk_ui",
+  "fragment": "arc_quest_pokemon_style:pk_progress",
+  "attributes": ["Position", "UV0"],
+  "samplers": [],
+  "uniforms": [
+    {"name": "ModelViewMat", "type": "matrix4x4", "count": 16, "values": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]},
+    {"name": "ProjMat", "type": "matrix4x4", "count": 16, "values": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]},
+    {"name": "ColorModulator", "type": "float", "count": 4, "values": [1, 1, 1, 1]},
+    {"name": "Size", "type": "float", "count": 2, "values": [100, 8]},
+    {"name": "Fraction", "type": "float", "count": 1, "values": [0.7]},
+    {"name": "Opacity", "type": "float", "count": 1, "values": [1]},
+    {"name": "TrackColor", "type": "float", "count": 4, "values": [0.118, 0.149, 0.212, 1]},
+    {"name": "BorderColor", "type": "float", "count": 4, "values": [0.106, 0.133, 0.188, 1]},
+    {"name": "FillTop", "type": "float", "count": 4, "values": [0.361, 0.941, 0.510, 1]},
+    {"name": "FillBottom", "type": "float", "count": 4, "values": [0.086, 0.639, 0.290, 1]}
+  ]
+}

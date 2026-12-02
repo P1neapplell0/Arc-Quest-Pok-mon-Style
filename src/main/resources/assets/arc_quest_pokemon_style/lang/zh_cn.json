@@ -1,0 +1,10 @@
+{
+  "gui.arc_quest_pokemon_style.hud_style.pokemon_day": "宝可梦 · 明朗白",
+  "gui.arc_quest_pokemon_style.hud_style.pokemon_night": "宝可梦 · 洛托姆暗夜",
+  "arc_quest_pokemon_style.configuration.title": "Arc Quest：宝可梦风格配置",
+  "arc_quest_pokemon_style.configuration.section.arc.quest.pokemon.style.client.toml": "客户端设置",
+  "arc_quest_pokemon_style.configuration.section.arc.quest.pokemon.style.client.toml.title": "宝可梦风格设置",
+  "arc_quest_pokemon_style.configuration.style_visibility": "风格可见性",
+  "arc_quest_pokemon_style.configuration.hide_other_styles": "隐藏其他 HUD 风格",
+  "arc_quest_pokemon_style.configuration.hide_other_styles.tooltip": "开启后，Arc Quest 设置中仅保留「宝可梦 · 明朗白」与「宝可梦 · 洛托姆暗夜」两种风格可选。"
+}

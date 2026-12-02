@@ -1,0 +1,16 @@
+.gradle
+build
+run
+.idea
+*.iml
+logs
+*.log
+.DS_Store
+.vscode
+*.swp
+*.swo
+*~
+.classpath
+.project
+.settings
+bin
