@@ -51,6 +51,14 @@ public final class PokemonHudStyle implements CustomHudStyle {
         return true;
     }
 
+    public int journalChromeTheme(int theme) {
+        return screenChromeTheme(theme);
+    }
+
+    public int screenChromeTheme(int theme) {
+        return palette.night() ? PK_BLUE : PK_RED;
+    }
+
     @Override
     public void panel(GuiGraphics g, int x, int y, int w, int h, float alpha, int theme) {
         float a = unit(alpha);
@@ -518,6 +526,14 @@ public final class PokemonHudStyle implements CustomHudStyle {
                 argb(palette.watermarkRgb(), palette.dialogueWatermarkAlpha())
         ));
         return true;
+    }
+
+    public int dialogueBodyLeftInset() {
+        return 30;
+    }
+
+    public int dialogueBodyTopInset(boolean hasSpeaker) {
+        return hasSpeaker ? 23 : 18;
     }
 
     @Override

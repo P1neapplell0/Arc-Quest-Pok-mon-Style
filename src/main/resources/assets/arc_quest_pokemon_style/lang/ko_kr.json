@@ -1,0 +1,10 @@
+{
+  "gui.arc_quest_pokemon_style.hud_style.pokemon_day": "Pokémon · 라이트",
+  "gui.arc_quest_pokemon_style.hud_style.pokemon_night": "Pokémon · 다크",
+  "arc_quest_pokemon_style.configuration.title": "Arc Quest: Pokémon 스타일 구성",
+  "arc_quest_pokemon_style.configuration.section.arc.quest.pokemon.style.client.toml": "클라이언트 설정",
+  "arc_quest_pokemon_style.configuration.section.arc.quest.pokemon.style.client.toml.title": "Pokémon 스타일 설정",
+  "arc_quest_pokemon_style.configuration.style_visibility": "스타일 가시성",
+  "arc_quest_pokemon_style.configuration.hide_other_styles": "다른 HUD 스타일 숨기기",
+  "arc_quest_pokemon_style.configuration.hide_other_styles.tooltip": "켜면 Arc Quest 설정에서 이 애드온의 라이트와 다크 스타일만 선택할 수 있습니다."
+}

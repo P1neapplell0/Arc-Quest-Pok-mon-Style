@@ -28,6 +28,7 @@ import org.arcadia.arc_quest.client.hud.gacha.GachaScreen;
 import org.arcadia.arc_quest.client.hud.guide.GuideListScreen;
 import org.arcadia.arc_quest.client.hud.guide.GuideScreen;
 import org.arcadia.arc_quest.client.hud.quest.journal.QuestJournalScreen;
+import org.arcadia.arc_quest.client.hud.quest.journal.JournalTypes;
 import org.arcadia.arc_quest.client.hud.quest.journal.component.JournalTabStrip;
 import org.arcadia.arc_quest.client.hud.quest.toast.QuestNotificationToast;
 import org.arcadia.arc_quest.client.hud.quest.toast.QuestToastManager;
@@ -40,6 +41,7 @@ import org.arcadia.arc_quest.client.hud.style.HudArrowRenderer;
 import org.arcadia.arc_quest.client.hud.style.HudDraw;
 import org.arcadia.arc_quest.client.hud.style.HudStyleRenderer;
 import org.arcadia.arc_quest.client.hud.style.api.HudStyleRegistry;
+import org.arcadia.arc_quest.client.hud.style.api.CustomHudStyle;
 import org.arcadia.arc_quest.client.hud.component.HudRect;
 import org.arcadia.arc_quest.config.ArcQuestConfig;
 import org.arcadia.arc_quest.guide.network.ClientGuideCache;
@@ -274,6 +276,8 @@ public final class PokemonStyleClientAudit {
             )));
             CASES.add(new Case("journal", style, 2, QuestJournalScreen::new));
             CASES.add(new Case("journal", style, 3, QuestJournalScreen::new));
+            CASES.add(new Case("journal-completed", style, 2, QuestJournalScreen::new));
+            CASES.add(new Case("journal-failed", style, 2, QuestJournalScreen::new));
             CASES.add(new Case("tracker-toast", style, 2, HudOverlayProbe::new));
             CASES.add(new Case("shop", style, 2, () -> new TradeScreen(PokemonStyleAuditFixtures.SHOP_ID)));
             CASES.add(new Case("quick-shop", style, 2, () -> new SimpleTradePanel(PokemonStyleAuditFixtures.SHOP_ID)));
@@ -291,7 +295,12 @@ public final class PokemonStyleClientAudit {
             CASES.add(new Case("gacha", style, 2, () -> new GachaScreen(PokemonStyleAuditFixtures.GACHA_ID)));
             CASES.add(new Case("config", style, 2, () -> new ArcQuestModConfigScreen(oldScreen)));
             CASES.add(new Case("tracker-layout", style, 2, () -> new ArcQuestTrackerLayoutScreen(oldScreen, 0x2A75BB)));
-            CASES.add(new Case("scale-slider", style, 2, () -> new ArcQuestTextConfigScreen(new ArcQuestModConfigScreen(oldScreen), ArcQuestTextTarget.JOURNAL)));
+            CASES.add(new Case("scale-slider", style, 2, () -> {
+                Minecraft mc = Minecraft.getInstance();
+                var parent = new ArcQuestModConfigScreen(oldScreen);
+                parent.init(mc, mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight());
+                return new ArcQuestTextConfigScreen(parent, ArcQuestTextTarget.JOURNAL);
+            }));
         }
     }
 
@@ -307,8 +316,12 @@ public final class PokemonStyleClientAudit {
             dialogue.mouseClicked(0, 0, 0);
         }
         if (expected instanceof QuestJournalScreen journal) {
+            if (current.name().equals("journal-completed")) journal.setCurrentTab(JournalTypes.Tab.COMPLETED);
+            if (current.name().equals("journal-failed")) journal.setCurrentTab(JournalTypes.Tab.FAILED);
+            String questId = current.styleId().equals(ArcQuestPokemonStyleMod.POKEMON_DAY_ID)
+                    ? PokemonStyleAuditFixtures.QUEST_ID : PokemonStyleAuditFixtures.QUEST_ID_2;
             for (int i = 0; i < journal.getCurrentEntries().size(); i++) {
-                if (PokemonStyleAuditFixtures.QUEST_ID.equals(journal.getCurrentEntries().get(i).questId())) {
+                if (questId.equals(journal.getCurrentEntries().get(i).questId())) {
                     journal.onEntrySelected(i);
                     break;
                 }
@@ -351,6 +364,9 @@ public final class PokemonStyleClientAudit {
                 if (expected instanceof GeometryProbe) {
                     verifyGeometryPixels(image);
                 }
+                if (expected instanceof QuestJournalScreen journal && hasJournalChromeHook()) {
+                    verifyJournalColors(image, journal, current.styleId().equals(ArcQuestPokemonStyleMod.POKEMON_DAY_ID));
+                }
             }
             screenshots++;
             captured = true;
@@ -381,6 +397,28 @@ public final class PokemonStyleClientAudit {
             for (int x = 10; x < 400; x++) {
                 check(rgbAt(image, x, y) == 0x11151A, "Zero/NaN/negative alpha control left visible pixels");
             }
+        }
+    }
+
+    private static boolean hasJournalChromeHook() {
+        try {
+            CustomHudStyle.class.getMethod("journalChromeTheme", int.class);
+            return true;
+        } catch (NoSuchMethodException ignored) {
+            return false;
+        }
+    }
+
+    private static void verifyJournalColors(NativeImage image, QuestJournalScreen journal, boolean day) {
+        float scale = journal.getUiScale();
+        int sample = rgbAt(image, Math.round(13 * scale), Math.round(14 * scale));
+        int red = (sample >> 16) & 255, green = (sample >> 8) & 255, blue = sample & 255;
+        check(day ? red > Math.max(green, blue) + 40 : blue > Math.max(red, green) + 30,
+                "Wrong journal chrome color in " + journal.getCurrentTab() + ": " + Integer.toHexString(sample));
+        if (journal.getCurrentTab() == JournalTypes.Tab.ACTIVE) {
+            check(journal.getSelectedQuestId() != null, "Expected a quest with a contrasting theme");
+            check((journal.getCurrentThemeColor() & 0xFFFFFF) == (day ? PokemonPalette.PK_BLUE : PokemonPalette.PK_RED),
+                    "Journal chrome overrode the selected quest theme");
         }
     }
 

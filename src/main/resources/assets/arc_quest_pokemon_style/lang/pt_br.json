@@ -1,0 +1,10 @@
+{
+  "gui.arc_quest_pokemon_style.hud_style.pokemon_day": "Pokémon · Claro",
+  "gui.arc_quest_pokemon_style.hud_style.pokemon_night": "Pokémon · Escuro",
+  "arc_quest_pokemon_style.configuration.title": "Arc Quest: Configuração de estilo Pokémon",
+  "arc_quest_pokemon_style.configuration.section.arc.quest.pokemon.style.client.toml": "Configurações do cliente",
+  "arc_quest_pokemon_style.configuration.section.arc.quest.pokemon.style.client.toml.title": "Configurações de estilo Pokémon",
+  "arc_quest_pokemon_style.configuration.style_visibility": "Visibilidade de estilo",
+  "arc_quest_pokemon_style.configuration.hide_other_styles": "Ocultar outros estilos HUD",
+  "arc_quest_pokemon_style.configuration.hide_other_styles.tooltip": "Ao ativar esta opção, apenas os estilos Claro e Escuro deste complemento ficam disponíveis no Arc Quest."
+}

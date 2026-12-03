@@ -22,6 +22,8 @@ sourceSets {
 }
 sourceSets.gameTest.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
 sourceSets.gameTest.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+def captureDemo = project.hasProperty('pokemonStyleCapture')
+def styleDemo = captureDemo || project.hasProperty('pokemonStyleDemo')
 
 neoForge {
     version = project.neo_version
@@ -39,6 +41,12 @@ neoForge {
                 systemProperty 'arc_quest_pokemon_style.audit', 'true'
                 programArguments.addAll '--width', '1280', '--height', '720'
             }
+            if (styleDemo) {
+                gameDirectory = file(captureDemo ? 'build/client-demos/pokemon-style-capture' : 'build/client-demos/pokemon-style')
+                systemProperty 'arc_quest_pokemon_style.demo', 'true'
+                systemProperty 'arc_quest_pokemon_style.capture', captureDemo.toString()
+                programArguments.addAll '--width', '1440', '--height', '810'
+            }
         }
 
         configureEach {
@@ -50,7 +58,7 @@ neoForge {
     mods {
         "${mod_id}" {
             sourceSet(sourceSets.main)
-            if (project.hasProperty('pokemonStyleAudit')) {
+            if (project.hasProperty('pokemonStyleAudit') || styleDemo) {
                 sourceSet(sourceSets.gameTest)
             }
         }

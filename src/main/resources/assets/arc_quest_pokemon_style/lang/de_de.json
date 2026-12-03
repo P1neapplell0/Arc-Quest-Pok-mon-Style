@@ -1,0 +1,10 @@
+{
+  "gui.arc_quest_pokemon_style.hud_style.pokemon_day": "Pokémon · Hell",
+  "gui.arc_quest_pokemon_style.hud_style.pokemon_night": "Pokémon · Dunkel",
+  "arc_quest_pokemon_style.configuration.title": "Arc Quest: Pokémon Stilkonfiguration",
+  "arc_quest_pokemon_style.configuration.section.arc.quest.pokemon.style.client.toml": "Client-Einstellungen",
+  "arc_quest_pokemon_style.configuration.section.arc.quest.pokemon.style.client.toml.title": "Pokémon Stileinstellungen",
+  "arc_quest_pokemon_style.configuration.style_visibility": "Sichtbarkeit des Stils",
+  "arc_quest_pokemon_style.configuration.hide_other_styles": "Andere HUD-Stile ausblenden",
+  "arc_quest_pokemon_style.configuration.hide_other_styles.tooltip": "Wenn diese Option aktiv ist, sind in Arc Quest nur die Stile Hell und Dunkel dieses Add-ons auswählbar."
+}

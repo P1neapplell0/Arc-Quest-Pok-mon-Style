@@ -1,0 +1,10 @@
+{
+  "gui.arc_quest_pokemon_style.hud_style.pokemon_day": "Pokémon · ライト",
+  "gui.arc_quest_pokemon_style.hud_style.pokemon_night": "Pokémon · ダーク",
+  "arc_quest_pokemon_style.configuration.title": "Arc Quest: Pokémon スタイル構成",
+  "arc_quest_pokemon_style.configuration.section.arc.quest.pokemon.style.client.toml": "クライアント設定",
+  "arc_quest_pokemon_style.configuration.section.arc.quest.pokemon.style.client.toml.title": "Pokémon スタイル設定",
+  "arc_quest_pokemon_style.configuration.style_visibility": "スタイルの可視性",
+  "arc_quest_pokemon_style.configuration.hide_other_styles": "他の HUD スタイルを非表示にする",
+  "arc_quest_pokemon_style.configuration.hide_other_styles.tooltip": "オンにすると、Arc Quest の設定でこのアドオンのライトとダークのみ選べます。"
+}

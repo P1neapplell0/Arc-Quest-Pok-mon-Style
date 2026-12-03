@@ -1,0 +1,10 @@
+{
+  "gui.arc_quest_pokemon_style.hud_style.pokemon_day": "Pokémon · Светлый",
+  "gui.arc_quest_pokemon_style.hud_style.pokemon_night": "Pokémon · Тёмный",
+  "arc_quest_pokemon_style.configuration.title": "Arc Quest: Конфигурация стиля Pokémon",
+  "arc_quest_pokemon_style.configuration.section.arc.quest.pokemon.style.client.toml": "Настройки клиента",
+  "arc_quest_pokemon_style.configuration.section.arc.quest.pokemon.style.client.toml.title": "Pokémon Настройки стиля",
+  "arc_quest_pokemon_style.configuration.style_visibility": "Видимость стиля",
+  "arc_quest_pokemon_style.configuration.hide_other_styles": "Скрыть другие стили HUD",
+  "arc_quest_pokemon_style.configuration.hide_other_styles.tooltip": "При включении этой опции в настройках Arc Quest доступны только светлый и тёмный стили этого дополнения."
+}
