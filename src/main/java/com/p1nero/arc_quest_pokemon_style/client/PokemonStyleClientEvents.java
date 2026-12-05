@@ -2,6 +2,7 @@ package com.p1nero.arc_quest_pokemon_style.client;
 
 import com.p1nero.arc_quest_pokemon_style.ArcQuestPokemonStyleMod;
 import com.p1nero.arc_quest_pokemon_style.config.PokemonStyleConfig;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -11,7 +12,6 @@ import org.arcadia.arc_quest.client.hud.style.api.RegisterHudStylesEvent;
 
 import java.io.IOException;
 import java.util.function.Predicate;
-import net.minecraft.resources.ResourceLocation;
 
 @EventBusSubscriber(modid = ArcQuestPokemonStyleMod.MOD_ID, value = Dist.CLIENT)
 public final class PokemonStyleClientEvents {

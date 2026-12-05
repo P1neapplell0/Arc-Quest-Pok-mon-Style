@@ -6,6 +6,7 @@ import com.p1nero.arc_quest_pokemon_style.ArcQuestPokemonStyleMod;
 import com.p1nero.arc_quest_pokemon_style.config.PokemonStyleConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.AccessibilityOnboardingScreen;
 import net.minecraft.client.gui.screens.Screen;
@@ -13,6 +14,7 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.FormattedCharSequence;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -35,13 +37,14 @@ import org.arcadia.arc_quest.client.hud.quest.toast.QuestToastManager;
 import org.arcadia.arc_quest.client.hud.quest.tracker.QuestTrackerPanel;
 import org.arcadia.arc_quest.client.hud.quest.tracker.TrackerLayout;
 import org.arcadia.arc_quest.client.hud.quest.tracker.TrackerStyle;
+import org.arcadia.arc_quest.client.hud.questmarker.MarkerHudRenderer;
 import org.arcadia.arc_quest.client.hud.shop.SimpleTradePanel;
 import org.arcadia.arc_quest.client.hud.shop.TradeScreen;
 import org.arcadia.arc_quest.client.hud.style.HudArrowRenderer;
 import org.arcadia.arc_quest.client.hud.style.HudDraw;
 import org.arcadia.arc_quest.client.hud.style.HudStyleRenderer;
 import org.arcadia.arc_quest.client.hud.style.api.HudStyleRegistry;
-import org.arcadia.arc_quest.client.hud.style.api.CustomHudStyle;
+import org.arcadia.arc_quest.client.hud.style.api.HudSurfaceTone;
 import org.arcadia.arc_quest.client.hud.component.HudRect;
 import org.arcadia.arc_quest.config.ArcQuestConfig;
 import org.arcadia.arc_quest.guide.network.ClientGuideCache;
@@ -364,7 +367,7 @@ public final class PokemonStyleClientAudit {
                 if (expected instanceof GeometryProbe) {
                     verifyGeometryPixels(image);
                 }
-                if (expected instanceof QuestJournalScreen journal && hasJournalChromeHook()) {
+                if (expected instanceof QuestJournalScreen journal) {
                     verifyJournalColors(image, journal, current.styleId().equals(ArcQuestPokemonStyleMod.POKEMON_DAY_ID));
                 }
             }
@@ -398,14 +401,17 @@ public final class PokemonStyleClientAudit {
                 check(rgbAt(image, x, y) == 0x11151A, "Zero/NaN/negative alpha control left visible pixels");
             }
         }
-    }
-
-    private static boolean hasJournalChromeHook() {
-        try {
-            CustomHudStyle.class.getMethod("journalChromeTheme", int.class);
-            return true;
-        } catch (NoSuchMethodException ignored) {
-            return false;
+        if (ArcQuestPokemonStyleMod.POKEMON_DAY_ID.equals(HudStyleRegistry.activeStyleId())) {
+            boolean hasBrightInk = false;
+            boolean hasBlackOutline = false;
+            for (int y = 124; y < 137; y++) {
+                for (int x = 10; x < 85; x++) {
+                    int pixel = rgbAt(image, x, y);
+                    hasBrightInk |= pixel == PokemonPalette.PK_YELLOW;
+                    hasBlackOutline |= pixel == 0;
+                }
+            }
+            check(hasBrightInk && hasBlackOutline, "Day waypoint lost its original accent or black outline");
         }
     }
 
@@ -623,6 +629,19 @@ public final class PokemonStyleClientAudit {
             super(Component.literal("Pokémon Geometry Bounds Probe"));
         }
 
+        private void drawWaypointLabel(GuiGraphics graphics) {
+            var label = Component.literal("Waypoint 42m").getVisualOrderText();
+            try {
+                var draw = MarkerHudRenderer.class.getDeclaredMethod("drawTextWithBlackOutline",
+                        GuiGraphics.class, Font.class, FormattedCharSequence.class, FormattedCharSequence.class,
+                        int.class, int.class, int.class, int.class, boolean.class);
+                draw.setAccessible(true);
+                draw.invoke(null, graphics, font, label, label, 12, 126, PokemonPalette.PK_YELLOW, 255, false);
+            } catch (ReflectiveOperationException error) {
+                throw new IllegalStateException("Could not draw Arc Quest waypoint label", error);
+            }
+        }
+
         @Override
         public void render(GuiGraphics g, int mx, int my, float partial) {
             g.fill(0, 0, width, height, 0xFF11151A);
@@ -641,6 +660,8 @@ public final class PokemonStyleClientAudit {
                     }
                 }
             }
+            drawWaypointLabel(g);
+            check(HudDraw.currentSurfaceTone() == HudSurfaceTone.PANEL, "Waypoint tone leaked into the next draw");
             for (int i = 0; i < 4; i++) {
                 g.pose().pushPose();
                 g.pose().translate(30 + i * 96, 148, 0);

@@ -42,6 +42,11 @@ public final class PokemonHudStyle implements CustomHudStyle {
     }
 
     @Override
+    public int questMarkerTextInk(int argb) {
+        return argb;
+    }
+
+    @Override
     public boolean textShadow(boolean requestedShadow, HudSurfaceTone tone) {
         return palette.adaptTextShadow(requestedShadow, tone);
     }
@@ -51,10 +56,12 @@ public final class PokemonHudStyle implements CustomHudStyle {
         return true;
     }
 
+    @Override
     public int journalChromeTheme(int theme) {
         return screenChromeTheme(theme);
     }
 
+    @Override
     public int screenChromeTheme(int theme) {
         return palette.night() ? PK_BLUE : PK_RED;
     }
