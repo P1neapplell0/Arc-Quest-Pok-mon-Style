@@ -7,6 +7,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
 import org.arcadia.arc_quest.client.hud.HudAnimUtil;
+import org.arcadia.arc_quest.client.hud.questmarker.MarkerHudRenderer;
 import org.arcadia.arc_quest.client.hud.style.HudArrowRenderer;
 import org.arcadia.arc_quest.client.hud.style.HudStylePalette;
 import org.arcadia.arc_quest.client.hud.style.HudStyleRenderer;
@@ -367,18 +368,14 @@ public final class PokemonHudStyle implements CustomHudStyle {
                     5, isChromatic(rgb) ? rgb : PK_RED, palette.borderOuter(), a);
             return;
         }
-        float clampedTier = Float.isFinite(tier) ? Math.max(0f, Math.min(2f, tier)) : 0f;
-        float radius = 11.5f - clampedTier * 2.2f;
-        int variant;
-        if (clampedTier >= 1.5f) {
-            variant = 2; // Ultra Ball
-        } else if (clampedTier >= 0.5f) {
-            variant = 1; // Great Ball
-        } else {
-            variant = isChromatic(rgb) ? 4 : 0; // Theme-tinted or Classic Poké Ball
-        }
-        PokemonShaders.drawPokeBall(g, -radius, -radius, radius * 2f, radius * 2f,
-                variant, isChromatic(rgb) ? rgb : PK_RED, palette.borderOuter(), a);
+        PokemonShaders.drawMarker(g, unit(tier * 0.5f), a);
+    }
+
+    public static float markerTier(double distance) {
+        double closest = MarkerHudRenderer.getClosestDistanceThreshold();
+        double far = MarkerHudRenderer.getFarDistanceThreshold();
+        float progress = unit((float) ((distance - closest) / Math.max(1.0, far - closest)));
+        return 2f * progress * progress * (3f - 2f * progress);
     }
 
     @Override

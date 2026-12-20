@@ -2,6 +2,7 @@
 
 uniform vec4 ColorModulator;
 uniform float BallVariant;
+uniform vec2 MarkerGeometry;
 uniform float Opacity;
 uniform vec4 TopColor;
 uniform vec4 OutlineColor;
@@ -31,6 +32,24 @@ float sdTriangle(vec2 p, vec2 a, vec2 b, vec2 c) {
 void main() {
     // Map texCoord0 (0..1) -> (-1..1), y pointing down
     vec2 p = texCoord0 * 2.0 - 1.0;
+
+    if (BallVariant > 7.5) {
+        vec2 local = abs(p) * MarkerGeometry.x;
+        float opening = MarkerGeometry.y;
+        vec2 arc = local - vec2(0.0, 2.1 * opening);
+        float radius = mix(4.25, 4.9, opening);
+        vec2 tip = normalize(vec2(1.0, mix(0.23, 0.58, opening)));
+        float arcDist = arc.y * tip.x < arc.x * tip.y
+                ? length(arc - tip * radius) : abs(length(arc) - radius);
+        float buttonDist = abs(length(local) - 1.85);
+        float aa = clamp(fwidth(p.x) * MarkerGeometry.x * 0.5, 0.01, 0.45);
+        float rim = 1.0 - smoothstep(-aa, aa, min(arcDist - 0.94, buttonDist - 0.68));
+        float line = 1.0 - smoothstep(-aa, aa, min(arcDist - 0.53, buttonDist - 0.36));
+        float alpha = mix(rim * 0.808, 1.0, line);
+        if (alpha < 0.003) discard;
+        fragColor = vec4(mix(OutlineColor.rgb, TopColor.rgb, line), alpha * Opacity) * ColorModulator;
+        return;
+    }
 
     // Variant 5: Crisp directional waypoint pointer triangle (pointing UP in local marker space)
     if (BallVariant > 4.5 && BallVariant < 5.5) {

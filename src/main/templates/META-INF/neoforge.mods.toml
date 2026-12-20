@@ -10,6 +10,9 @@ logoFile="arc_quest_pokemon_style_icon.png"
 authors="${mod_authors}"
 description='''${mod_description}'''
 
+[[mixins]]
+config="arc_quest_pokemon_style.mixins.json"
+
 [[dependencies."${mod_id}"]]
 modId="minecraft"
 type="required"

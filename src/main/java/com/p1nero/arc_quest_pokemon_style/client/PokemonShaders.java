@@ -18,6 +18,7 @@ import java.io.IOException;
 
 /** Registers and dispatches custom GLSL 150 SDF shaders for Pokémon UI surfaces, progress bars, and Poké Balls. */
 public final class PokemonShaders {
+    private static final int DOUBLE_ARC = 8;
     private static ShaderInstance roundedBox;
     private static ShaderInstance pokeBall;
     private static ShaderInstance progressBar;
@@ -111,9 +112,21 @@ public final class PokemonShaders {
 
     public static void drawPokeBall(GuiGraphics graphics, float x, float y, float w, float h,
                                     int variant, int topRgb, int outlineRgb, float opacity) {
+        drawPokeBall(graphics, x, y, w, h, variant, topRgb, outlineRgb, opacity, 0f);
+    }
+
+    static void drawMarker(GuiGraphics graphics, float opening, float opacity) {
+        float extent = 5.5f + 2.75f * opening;
+        drawPokeBall(graphics, -extent, -extent, extent * 2f, extent * 2f,
+                DOUBLE_ARC, 0xFFE28B, 0x19232C, opacity, opening);
+    }
+
+    private static void drawPokeBall(GuiGraphics graphics, float x, float y, float w, float h,
+                                     int variant, int topRgb, int outlineRgb, float opacity, float opening) {
         if (w <= 0f || h <= 0f || !Float.isFinite(opacity) || opacity <= 0.003f) return;
         ShaderInstance shader = pokeBall;
         if (shader == null) {
+            if (variant == DOUBLE_ARC) return;
             int argb = (Math.round(255f * clampUnit(opacity)) << 24) | (topRgb & 0xFFFFFF);
             graphics.fill((int) x, (int) y, (int) (x + w), (int) (y + h), argb);
             return;
@@ -126,6 +139,7 @@ public final class PokemonShaders {
         RenderSystem.setShader(() -> shader);
 
         setFloat(shader, "BallVariant", variant);
+        if (variant == DOUBLE_ARC) setVec2(shader, "MarkerGeometry", w * 0.5f, opening);
         setFloat(shader, "Opacity", clampUnit(opacity));
         setColor(shader, "TopColor", 0xFF000000 | (topRgb & 0xFFFFFF));
         setColor(shader, "OutlineColor", 0xFF000000 | (outlineRgb & 0xFFFFFF));
